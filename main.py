@@ -16,7 +16,7 @@ import config
 def 읽기(경로):
     """CSV 파일을 읽어 사전 목록으로 돌려준다."""
     행들 = []
-    
+
     with open(경로, encoding="utf-8") as f:
       for 행 in csv.DictReader(f):
            행들.append(행)
@@ -38,7 +38,7 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            값 = int(원값.replace(",", ""))
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
